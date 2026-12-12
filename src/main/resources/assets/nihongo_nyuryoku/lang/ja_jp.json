@@ -1,0 +1,10 @@
+{
+  "config.nihongo_nyuryoku.title": "日本語入力設定",
+  "config.nihongo_nyuryoku.enabled": "日本語入力を有効にする",
+  "config.nihongo_nyuryoku.inline_preedit": "変換中の文字をゲーム内に表示する",
+  "config.nihongo_nyuryoku.hide_system_composition": "OS標準の変換ウィンドウを隠す",
+  "message.nihongo_nyuryoku.unsupported_platform": "この環境(Windows以外)では日本語入力機能は無効です",
+  "config.nihongo_nyuryoku.candidate_style": "候補ウィンドウの位置指定方式",
+  "config.nihongo_nyuryoku.debug_log": "デバッグログを出力する",
+  "config.nihongo_nyuryoku.inline_candidates": "候補リストをゲーム内に表示する"
+}
