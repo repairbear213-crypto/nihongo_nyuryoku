@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "jp.nihongonyuryoku.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "nihongo_nyuryoku.refmap.json",
+  "mixins": [],
+  "client": [
+    "MinecraftMixin",
+    "EditBoxMixin",
+    "compat.FtbTextBoxMixin",
+    "compat.FtbMultilineTextBoxMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
