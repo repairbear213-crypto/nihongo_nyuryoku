@@ -7,5 +7,13 @@
   "config.nihongo_nyuryoku.candidate_style": "候補ウィンドウの位置指定方式",
   "config.nihongo_nyuryoku.debug_log": "デバッグログを出力する",
   "config.nihongo_nyuryoku.inline_candidates": "候補リストをゲーム内に表示する",
-  "config.nihongo_nyuryoku.mode_indicator": "IME の入力モード(あ/A など)を切り替え時に表示する"
+  "config.nihongo_nyuryoku.mode_indicator": "IME の入力モード(あ/A など)を切り替え時に表示する",
+  "config.nihongo_nyuryoku.mode_indicator_scale": "入力モード表示の大きさ",
+  "config.nihongo_nyuryoku.hide_system_composition.tooltip": "true にすると OS 標準の変換ウィンドウを隠します。IME によっては候補ウィンドウも消えます。",
+  "config.nihongo_nyuryoku.inline_preedit.tooltip": "変換中の文字をゲーム内に描画します。OS の変換ウィンドウと重なる場合はオフにしてください。",
+  "config.nihongo_nyuryoku.inline_candidates.tooltip": "候補リストをゲーム内に描画し、OS の候補ウィンドウは隠します。オフにすると OS の候補ウィンドウに戻ります。",
+  "config.nihongo_nyuryoku.candidate_style.tooltip": "OS の候補ウィンドウを使う場合(候補リストをゲーム内に表示しない設定)の、位置の伝え方です。Position: 入力位置の直下に表示します。Exclude: 入力位置と重ならないように表示します。",
+  "config.nihongo_nyuryoku.mode_indicator.tooltip": "半角/全角キーなどで入力モードを切り替えたとき、モード(あ / A など)を入力位置の近くに一瞬だけ表示します。",
+  "config.nihongo_nyuryoku.mode_indicator_scale.tooltip": "入力モード表示の大きさです(1.0 が標準のフォントの大きさ)。",
+  "config.nihongo_nyuryoku.debug_log.tooltip": "IME のメッセージとフォーカスの変更を latest.log に出力します(行数に上限あり)。"
 }

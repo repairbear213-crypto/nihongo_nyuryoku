@@ -7,5 +7,13 @@
   "config.nihongo_nyuryoku.candidate_style": "Candidate window position style",
   "config.nihongo_nyuryoku.debug_log": "Write debug log",
   "config.nihongo_nyuryoku.inline_candidates": "Show candidate list in game",
-  "config.nihongo_nyuryoku.mode_indicator": "Show IME input mode when switched"
+  "config.nihongo_nyuryoku.mode_indicator": "Show IME input mode when switched",
+  "config.nihongo_nyuryoku.mode_indicator_scale": "IME mode indicator size",
+  "config.nihongo_nyuryoku.hide_system_composition.tooltip": "Hide the OS standard composition window. Some IMEs may then hide the candidate window as well.",
+  "config.nihongo_nyuryoku.inline_preedit.tooltip": "Draw the composition text inside the game. Turn off if it overlaps with the OS composition window.",
+  "config.nihongo_nyuryoku.inline_candidates.tooltip": "Draw the candidate list inside the game and hide the OS candidate window. Turn off to use the OS candidate window.",
+  "config.nihongo_nyuryoku.candidate_style.tooltip": "How the position of the OS candidate window is sent to the IME (only matters when the in-game candidate list is turned off). Position: show it just below the input position. Exclude: show it so that it does not cover the input position.",
+  "config.nihongo_nyuryoku.mode_indicator.tooltip": "Briefly show the IME input mode (e.g. あ / A) near the text cursor when it is switched, such as with the Hankaku/Zenkaku key.",
+  "config.nihongo_nyuryoku.mode_indicator_scale.tooltip": "Size of the IME mode indicator (1.0 = standard font size).",
+  "config.nihongo_nyuryoku.debug_log.tooltip": "Log IME messages and focus changes to latest.log (limited number of lines)."
 }
