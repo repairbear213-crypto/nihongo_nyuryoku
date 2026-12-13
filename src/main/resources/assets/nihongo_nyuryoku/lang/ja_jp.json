@@ -6,5 +6,6 @@
   "message.nihongo_nyuryoku.unsupported_platform": "この環境(Windows以外)では日本語入力機能は無効です",
   "config.nihongo_nyuryoku.candidate_style": "候補ウィンドウの位置指定方式",
   "config.nihongo_nyuryoku.debug_log": "デバッグログを出力する",
-  "config.nihongo_nyuryoku.inline_candidates": "候補リストをゲーム内に表示する"
+  "config.nihongo_nyuryoku.inline_candidates": "候補リストをゲーム内に表示する",
+  "config.nihongo_nyuryoku.mode_indicator": "IME の入力モード(あ/A など)を切り替え時に表示する"
 }

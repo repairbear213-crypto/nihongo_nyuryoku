@@ -74,6 +74,7 @@ public final class ImeState {
     public static void reset() {
         owner = null;
         caretValid = false;
+        ImeModeIndicator.clear();
         clearPreedit();
         ImeBridge.setEnabled(false);
     }

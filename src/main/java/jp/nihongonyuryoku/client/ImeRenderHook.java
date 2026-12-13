@@ -23,5 +23,6 @@ public final class ImeRenderHook {
         Font font = Minecraft.getInstance().font;
         int width = ImeState.hasPreedit() ? PreeditRenderer.draw(event.getGuiGraphics(), font, x, y, scale) : 0;
         ImeBridge.updateCandidateWindow(x, y, Math.max(width, 1), Math.round(font.lineHeight * scale));
+        ImeModeIndicator.draw(event.getGuiGraphics(), font, x, y, scale);
     }
 }

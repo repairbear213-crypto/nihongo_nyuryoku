@@ -5,6 +5,7 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
+import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.win32.StdCallLibrary;
 
 /**
@@ -32,6 +33,8 @@ final class Win32 {
         long ImmGetContext(long hwnd);
         boolean ImmReleaseContext(long hwnd, long himc);
         long ImmAssociateContext(long hwnd, long himc);
+        boolean ImmGetOpenStatus(long himc);
+        boolean ImmGetConversionStatus(long himc, IntByReference conversion, IntByReference sentence);
         int ImmGetCompositionStringW(long himc, int index, Pointer buf, int len);
         int ImmGetCandidateListW(long himc, int index, Pointer list, int len);
         boolean ImmSetCandidateWindow(long himc, CandidateForm form);

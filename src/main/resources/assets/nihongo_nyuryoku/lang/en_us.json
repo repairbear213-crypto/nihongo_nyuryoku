@@ -6,5 +6,6 @@
   "message.nihongo_nyuryoku.unsupported_platform": "Japanese input support is disabled on this platform (Windows only)",
   "config.nihongo_nyuryoku.candidate_style": "Candidate window position style",
   "config.nihongo_nyuryoku.debug_log": "Write debug log",
-  "config.nihongo_nyuryoku.inline_candidates": "Show candidate list in game"
+  "config.nihongo_nyuryoku.inline_candidates": "Show candidate list in game",
+  "config.nihongo_nyuryoku.mode_indicator": "Show IME input mode when switched"
 }

@@ -3,6 +3,7 @@ package jp.nihongonyuryoku.client;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.logging.LogUtils;
 import com.sun.jna.Memory;
+import com.sun.jna.ptr.IntByReference;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFWNativeWin32;
@@ -42,6 +43,13 @@ public final class ImeBridge {
     private static final int IMN_CHANGECANDIDATE = 0x0003;
     private static final int IMN_CLOSECANDIDATE = 0x0004;
     private static final int IMN_OPENCANDIDATE = 0x0005;
+    private static final int IMN_SETCONVERSIONMODE = 0x0006;
+    private static final int IMN_SETOPENSTATUS = 0x0008;
+
+    // IME_CMODE_*
+    private static final int CMODE_NATIVE = 0x0001;
+    private static final int CMODE_KATAKANA = 0x0002;
+    private static final int CMODE_FULLSHAPE = 0x0008;
 
     private static boolean initialized;
     private static boolean enabled = true;
@@ -114,6 +122,8 @@ public final class ImeBridge {
                     int code = (int) wParam;
                     if (code == IMN_OPENCANDIDATE || code == IMN_CHANGECANDIDATE) readCandidates();
                     else if (code == IMN_CLOSECANDIDATE) ImeState.clearCandidates();
+                    else if (code == IMN_SETOPENSTATUS) onModeChanged(true);        // 半角/全角キーなどによる ON/OFF
+                    else if (code == IMN_SETCONVERSIONMODE) onModeChanged(false);   // ひらがな/カタカナ/全角/半角の切り替え
                 }
                 case WM_IME_SETCONTEXT -> {
                     if (ClientConfig.hideSystemComposition()) lParam &= ~ISC_SHOWUICOMPOSITIONWINDOW;
@@ -142,6 +152,32 @@ public final class ImeBridge {
             int cursor = Win32.Imm32.I.ImmGetCompositionStringW(himc, GCS_CURSORPOS, null, 0);
             ImeState.setPreedit(text, attr, Math.max(0, Math.min(cursor, text.length())));
             debug("preedit=\"{}\" cursor={} attrLen={}", text, cursor, attr.length);
+        } finally {
+            Win32.Imm32.I.ImmReleaseContext(hwnd, himc);
+        }
+    }
+
+    private static void onModeChanged(boolean explicitToggle) {
+        String label = readModeLabel();
+        debug("IME mode label={} explicitToggle={}", label, explicitToggle);
+        ImeModeIndicator.onModeEvent(label, explicitToggle);
+    }
+
+    /** 現在の IME の入力モードを 1 文字で表す(直接入力 = A、ひらがな = あ、全角カタカナ = カ、半角カタカナ = ｶ、全角英数 = Ａ)。 */
+    static String readModeLabel() {
+        long himc = Win32.Imm32.I.ImmGetContext(hwnd);
+        if (himc == 0L) return null;
+        try {
+            if (!Win32.Imm32.I.ImmGetOpenStatus(himc)) return "A";
+            IntByReference conversion = new IntByReference();
+            IntByReference sentence = new IntByReference();
+            if (!Win32.Imm32.I.ImmGetConversionStatus(himc, conversion, sentence)) return "\u3042";
+            int c = conversion.getValue();
+            boolean nativeMode = (c & CMODE_NATIVE) != 0;
+            boolean katakana = (c & CMODE_KATAKANA) != 0;
+            boolean fullShape = (c & CMODE_FULLSHAPE) != 0;
+            if (nativeMode) return katakana ? (fullShape ? "\u30AB" : "\uFF76") : "\u3042";
+            return fullShape ? "\uFF21" : "A";
         } finally {
             Win32.Imm32.I.ImmReleaseContext(hwnd, himc);
         }
@@ -209,6 +245,7 @@ public final class ImeBridge {
         debug("IME {}", on ? "ENABLED" : "DISABLED");
         Win32.Imm32.I.ImmAssociateContext(hwnd, on ? defaultHimc : 0L);
         lastX = Integer.MIN_VALUE; // 再有効化後は位置を送り直す
+        if (on) ImeModeIndicator.initialize(readModeLabel()); // 入力欄に入った時点のモードは表示しない
     }
 
     // 位置が変わったときだけ IME に通知する
