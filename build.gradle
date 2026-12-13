@@ -27,7 +27,7 @@ minecraft {
             mods { "${mod_id}" { source sourceSets.main } }
         }
         client {
-            property 'forge.enabledGameTestNamespaces', mod_idgit statusgit status
+            property 'forge.enabledGameTestNamespaces', mod_id
         }
     }
 }

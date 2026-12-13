@@ -49,6 +49,6 @@ public abstract class FtbMultilineTextBoxMixin {
         int caretX = x + 4 + this.font.width(value.substring(begin, cursor));
         int caretY = y + 4 + line * this.font.lineHeight;
 
-        ImeState.setCaret(this, caretX, caretY, this.font.lineHeight);
+        ImeState.setCaret(this, g, caretX, caretY, this.font.lineHeight);
     }
 }

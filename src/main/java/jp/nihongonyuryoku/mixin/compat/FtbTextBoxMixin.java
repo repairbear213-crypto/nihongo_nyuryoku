@@ -50,6 +50,6 @@ public abstract class FtbTextBoxMixin {
         int caretX = x + 4 + font.width(this.text.substring(from, to));
         int caretY = y + (h - 8) / 2 + 1;
 
-        ImeState.setCaret(this, caretX, caretY, font.lineHeight);
+        ImeState.setCaret(this, g, caretX, caretY, font.lineHeight);
     }
 }

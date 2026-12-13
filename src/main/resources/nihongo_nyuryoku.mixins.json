@@ -9,7 +9,8 @@
     "MinecraftMixin",
     "EditBoxMixin",
     "compat.FtbTextBoxMixin",
-    "compat.FtbMultilineTextBoxMixin"
+    "compat.FtbMultilineTextBoxMixin",
+    "compat.PatchouliEntryListMixin"
   ],
   "injectors": {
     "defaultRequire": 1

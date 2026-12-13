@@ -17,10 +17,11 @@ public final class ImeRenderHook {
         if (!ImeState.hasCaret()) return;
         int x = ImeState.caretX();
         int y = ImeState.caretY();
+        float scale = ImeState.caretScale();
         ImeState.clearCaret(); // 入力欄が今フレーム描画されなければ、次フレームは何も描かない
 
         Font font = Minecraft.getInstance().font;
-        int width = ImeState.hasPreedit() ? PreeditRenderer.draw(event.getGuiGraphics(), font, x, y) : 0;
-        ImeBridge.updateCandidateWindow(x, y, Math.max(width, 1), font.lineHeight);
+        int width = ImeState.hasPreedit() ? PreeditRenderer.draw(event.getGuiGraphics(), font, x, y, scale) : 0;
+        ImeBridge.updateCandidateWindow(x, y, Math.max(width, 1), Math.round(font.lineHeight * scale));
     }
 }

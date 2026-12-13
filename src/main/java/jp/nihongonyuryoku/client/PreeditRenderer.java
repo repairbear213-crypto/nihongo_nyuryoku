@@ -3,7 +3,6 @@ package jp.nihongonyuryoku.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 
@@ -24,17 +23,19 @@ public final class PreeditRenderer {
 
     private PreeditRenderer() {}
 
-    public static int draw(GuiGraphics g, Font font, int x, int y) {
+    /** (x, y) は画面(GUI)座標。scale は入力欄の拡大率。戻り値は画面上での preedit の幅。 */
+    public static int draw(GuiGraphics g, Font font, int x, int y, float scale) {
         int width = 0;
         g.pose().pushPose();
-        g.pose().translate(0.0F, 0.0F, 400.0F); // 他のウィジェットより手前に描く
+        g.pose().translate((float) x, (float) y, 400.0F); // 他のウィジェットより手前に描く
+        g.pose().scale(scale, scale, 1.0F);
         try {
-            if (ClientConfig.drawInlinePreedit()) width = drawPreedit(g, font, x, y);
-            if (ClientConfig.drawInlineCandidates()) drawCandidates(g, font, x, y);
+            if (ClientConfig.drawInlinePreedit()) width = drawPreedit(g, font, 0, 0);
+            if (ClientConfig.drawInlineCandidates()) drawCandidates(g, font, x, y, scale);
         } finally {
             g.pose().popPose();
         }
-        return width;
+        return Math.round(width * scale);
     }
 
     private static int drawPreedit(GuiGraphics g, Font font, int x, int y) {
@@ -68,7 +69,8 @@ public final class PreeditRenderer {
         return width;
     }
 
-    private static void drawCandidates(GuiGraphics g, Font font, int x, int y) {
+    /** 原点(0, 0)が入力位置になる座標系で描く。(sx, sy) はその入力位置の画面座標で、画面外にはみ出さないための補正に使う。 */
+    private static void drawCandidates(GuiGraphics g, Font font, int sx, int sy, float scale) {
         List<String> items = ImeState.candidates();
         if (items.isEmpty()) return;
 
@@ -81,9 +83,13 @@ public final class PreeditRenderer {
 
         int screenW = Minecraft.getInstance().getWindow().getGuiScaledWidth();
         int screenH = Minecraft.getInstance().getWindow().getGuiScaledHeight();
-        int bx = Mth.clamp(x, 0, Math.max(0, screenW - boxW));
-        int by = y + font.lineHeight + 4;
-        if (by + boxH > screenH) by = Math.max(0, y - boxH - 2); // 下に入らなければ上に出す
+        int minX = (int) Math.ceil(-sx / scale);
+        int maxX = (int) Math.floor((screenW - sx) / scale) - boxW;
+        int bx = Math.max(minX, Math.min(0, maxX));
+        int by = font.lineHeight + 4;
+        if (sy + (by + boxH) * scale > screenH) { // 下に入らなければ上に出す
+            by = Math.max((int) Math.ceil(-sy / scale), -boxH - 2);
+        }
 
         g.fill(bx - 1, by - 1, bx + boxW + 1, by + boxH + 1, LIST_BORDER);
         g.fill(bx, by, bx + boxW, by + boxH, LIST_BG);

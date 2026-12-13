@@ -52,6 +52,6 @@ public abstract class EditBoxMixin extends AbstractWidget {
         int to = Mth.clamp(this.cursorPos, from, this.value.length());
         int caretX = x + this.font.width(this.value.substring(from, to));
 
-        ImeState.setCaret(this, caretX, y, this.font.lineHeight);
+        ImeState.setCaret(this, g, caretX, y, this.font.lineHeight);
     }
 }
