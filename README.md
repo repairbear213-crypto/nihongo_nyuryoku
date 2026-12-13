@@ -13,6 +13,7 @@ Minecraft Forge 1.20.1 用の、Windows の IME を使った日本語入力 Mod 
 - Minecraft 標準の入力欄(チャット、金床の名前入力、検索欄など `EditBox` を使うもの)
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
 - Patchouli のブックの検索欄(カテゴリ・インデックス・履歴の各画面)
+- REI(Roughly Enough Items)の検索欄
 
 ## 動作環境
 - Minecraft 1.20.1 / Forge 47 以降

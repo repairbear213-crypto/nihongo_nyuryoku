@@ -10,7 +10,8 @@
     "EditBoxMixin",
     "compat.FtbTextBoxMixin",
     "compat.FtbMultilineTextBoxMixin",
-    "compat.PatchouliEntryListMixin"
+    "compat.PatchouliEntryListMixin",
+    "compat.ReiTextFieldWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1
