@@ -1,6 +1,6 @@
 # Nihongo Nyuryoku(nihongo_nyuryoku)
 
-Minecraft Forge 1.20.1 用の、Windows の IME を使った日本語入力 Mod です(クライアント専用)。
+Minecraft **NeoForge 1.21.1** 用の、Windows の IME を使った日本語入力 Mod です(クライアント専用)。
 
 ## 特長
 - 変換中の文字をゲーム内の入力欄に表示します(下線・変換対象の文節の強調つき)
@@ -12,15 +12,15 @@ Minecraft Forge 1.20.1 用の、Windows の IME を使った日本語入力 Mod 
 ## 対応する入力欄
 - Minecraft 標準の入力欄(チャット、金床の名前入力、検索欄など `EditBox` を使うもの)
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
-- Patchouli のブックの検索欄(カテゴリ・インデックス・履歴の各画面)
 - REI(Roughly Enough Items)の検索欄
 
 ## 動作環境
-- Minecraft 1.20.1 / Forge 47 以降
+- Minecraft 1.21.1 / NeoForge 21.1 以降(Java 21)
 - Windows(x64)。他の OS では何もしません
 - クライアント側のみに導入してください(サーバー側は不要です)
 
 ## 注意
+- Forge 1.20.1 版にある Patchouli の検索欄への対応は、この版には含まれていません(Patchouli の NeoForge 1.21.1 版で動作を確認できていないため)
 - CaramelChat など、同じくウィンドウの IME を扱う Mod とは競合する可能性があります。同時に導入しないでください
 - Modern UI が独自に描画する入力欄(Modern UI 自身の画面)には対応していません
 
@@ -40,10 +40,10 @@ Configured などの設定画面 Mod からも変更できます(各項目の名
 
 
 ## ビルド方法
-1. JDK 17 を用意する
-2. Forge 1.20.1 の MDK から `gradlew`、`gradlew.bat`、`gradle/` をこのフォルダへコピーする
+1. JDK 21 を用意する
+2. NeoForge 1.21.1 の MDK から `gradlew`、`gradlew.bat`、`gradle/` をこのフォルダへコピーする(`build.gradle` の `net.neoforged.moddev` のバージョンと `gradle.properties` の `neo_version` も、MDK の値に合わせてよい)
 3. `gradlew build`(PowerShell では `.\gradlew.bat build`)
-4. `build/libs/nihongo_nyuryoku-<version>.jar` が生成されます
+4. `build/libs/nihongo_nyuryoku-neoforge-1.21.1-<version>.jar` が生成されます
 
 ## ライセンス
 MIT License(`LICENSE` を参照)

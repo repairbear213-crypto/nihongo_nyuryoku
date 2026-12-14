@@ -2,7 +2,7 @@ package jp.nihongonyuryoku.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraftforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
  * 変換中の文字・候補リストの描画。

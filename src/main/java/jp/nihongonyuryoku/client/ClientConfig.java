@@ -1,6 +1,6 @@
 package jp.nihongonyuryoku.client;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * クライアント設定(config/nihongo_nyuryoku-client.toml)。
@@ -11,17 +11,17 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ClientConfig {
     public enum CandidateStyle { POSITION, EXCLUDE }
 
-    public static final ForgeConfigSpec SPEC;
-    private static final ForgeConfigSpec.BooleanValue HIDE_SYSTEM_COMPOSITION;
-    private static final ForgeConfigSpec.BooleanValue DRAW_INLINE_PREEDIT;
-    private static final ForgeConfigSpec.BooleanValue SHOW_MODE_INDICATOR;
-    private static final ForgeConfigSpec.DoubleValue MODE_INDICATOR_SCALE;
-    private static final ForgeConfigSpec.BooleanValue DRAW_INLINE_CANDIDATES;
-    private static final ForgeConfigSpec.EnumValue<CandidateStyle> CANDIDATE_STYLE;
-    private static final ForgeConfigSpec.BooleanValue DEBUG_LOG;
+    public static final ModConfigSpec SPEC;
+    private static final ModConfigSpec.BooleanValue HIDE_SYSTEM_COMPOSITION;
+    private static final ModConfigSpec.BooleanValue DRAW_INLINE_PREEDIT;
+    private static final ModConfigSpec.BooleanValue SHOW_MODE_INDICATOR;
+    private static final ModConfigSpec.DoubleValue MODE_INDICATOR_SCALE;
+    private static final ModConfigSpec.BooleanValue DRAW_INLINE_CANDIDATES;
+    private static final ModConfigSpec.EnumValue<CandidateStyle> CANDIDATE_STYLE;
+    private static final ModConfigSpec.BooleanValue DEBUG_LOG;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         HIDE_SYSTEM_COMPOSITION = b
                 .comment("true: hide the OS standard composition window (some IMEs may then hide the candidate window as well).",
                          "true: OS 標準の変換ウィンドウを隠します(IME によっては候補ウィンドウも消えます)。")

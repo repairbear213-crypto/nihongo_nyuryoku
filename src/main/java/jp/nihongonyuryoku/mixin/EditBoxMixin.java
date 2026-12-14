@@ -27,7 +27,7 @@ public abstract class EditBoxMixin extends AbstractWidget {
     }
 
     /** vanilla の EditBox(チャット・看板・金床など)のフォーカスで IME を ON/OFF する。 */
-    @Inject(method = "setFocused", at = @At("TAIL"))
+    @Inject(method = "setFocused", at = @At("TAIL"), require = 0)
     private void nihongo_nyuryoku$onFocus(boolean focused, CallbackInfo ci) {
         ImeState.setFocus(this, focused);
     }

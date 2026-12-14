@@ -3,6 +3,16 @@
 このファイルには、Nihongo Nyuryoku(`nihongo_nyuryoku`)の主な変更を記録します。
 バージョン番号は、細かい修正は 0.0.1 ずつ、新しい機能や対応の追加は 0.1 ずつ上げています。
 
+## 0.5.0
+### 追加
+- NeoForge 1.21.1 版を追加した(Forge 1.20.1 版 0.4.0 と同じ機能。ビルドは ModDevGradle、Java 21)
+- 対応する入力欄: Minecraft 標準の入力欄、FTB Library の入力欄(1行・複数行)、REI の検索欄
+### 変更
+- 1.21.1(NeoForge)では本番環境でも Mojang 名のメソッド名を使うため、REI 用アダプタの注入先を `setFocused` / `render` に変更した
+- `EditBox#setFocused` への注入は、メソッドが見つからなくても動作するようにした(見つからない場合は描画時のフォーカス同期で動作する)
+### 未対応
+- Patchouli の検索欄(NeoForge 1.21.1 版で動作を確認できていないため、この版には含めていない)
+
 ## 0.4.0
 ### 追加
 - REI(Roughly Enough Items)の検索欄に対応した(REI の独自の入力欄 `TextFieldWidget` 用のアダプタ)

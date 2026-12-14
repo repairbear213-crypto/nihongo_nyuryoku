@@ -15,9 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * REI(Roughly Enough Items)の検索欄。REI は vanilla の EditBox ではなく独自の TextFieldWidget を使う。
- * REI 本体のメソッド名は、vanilla のメソッドを上書きしているもの(setFocused / render)が Forge の
- * 実行時の名前(m_93692_ / m_88315_)になっているので、その名前で指定している。
- * 検索欄(OverlaySearchField)は、どちらのメソッドも親クラスの処理を呼ぶので、この注入が実行される。
+ * 検索欄(OverlaySearchField)は、setFocused / render のどちらも親クラスの処理を呼ぶので、この注入が実行される。
  */
 @Pseudo
 @Mixin(targets = "me.shedaniel.rei.impl.client.gui.widget.basewidgets.TextFieldWidget", remap = false)
@@ -30,12 +28,12 @@ public abstract class ReiTextFieldWidgetMixin {
     @Shadow private boolean focused;
     @Shadow private boolean visible;
 
-    @Inject(method = "m_93692_", at = @At("TAIL"), remap = false)
+    @Inject(method = "setFocused", at = @At("TAIL"), remap = false)
     private void nihongo_nyuryoku$onFocus(boolean focused, CallbackInfo ci) {
         ImeState.setFocus(this, focused && this.editable);
     }
 
-    @Inject(method = "m_88315_", at = @At("HEAD"), remap = false)
+    @Inject(method = "render", at = @At("HEAD"), remap = false)
     private void nihongo_nyuryoku$trackCaret(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (!this.visible || !this.focused || !this.editable) {
             if (ImeState.isOwner(this)) ImeState.setFocus(this, false);
