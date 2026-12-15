@@ -1,6 +1,7 @@
 package jp.nihongonyuryoku.mixin;
 
 import jp.nihongonyuryoku.client.ImeState;
+import jp.nihongonyuryoku.client.compat.CaxtonCompat;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -50,7 +51,16 @@ public abstract class EditBoxMixin extends AbstractWidget {
         int y = this.bordered ? this.getY() + (this.height - 8) / 2 : this.getY();
         int from = Mth.clamp(this.displayPos, 0, this.value.length());
         int to = Mth.clamp(this.cursorPos, from, this.value.length());
-        int caretX = x + this.font.width(this.value.substring(from, to));
+        int caretX;
+        // Caxton(TTF/OTF フォントの Mod)があるときは、Caxton が文字列全体を整形して描くキャレット位置に合わせる
+        float caxtonOffset = CaxtonCompat.cursorOffset((EditBox) (Object) this, this.font, this.displayPos, this.cursorPos);
+        if (Float.isNaN(caxtonOffset)) {
+            caretX = x + this.font.width(this.value.substring(from, to));
+        } else {
+            int innerWidth = this.bordered ? this.width - 8 : this.width;
+            boolean inBounds = caxtonOffset >= 0.0F && caxtonOffset < innerWidth;
+            caretX = inBounds ? Math.round(x + caxtonOffset) : (caxtonOffset > 0.0F ? x + this.width : x); // 範囲外のときの扱いも Caxton と同じ
+        }
 
         ImeState.setCaret(this, g, caretX, y, this.font.lineHeight);
     }
