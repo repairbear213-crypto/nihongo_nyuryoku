@@ -9,7 +9,9 @@
     "EditBoxMixin",
     "compat.FtbTextBoxMixin",
     "compat.FtbMultilineTextBoxMixin",
-    "compat.ReiTextFieldWidgetMixin"
+    "compat.ReiTextFieldWidgetMixin",
+    "compat.NotesTextFieldMixin",
+    "compat.NotesTitleFieldMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

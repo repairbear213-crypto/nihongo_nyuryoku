@@ -13,6 +13,7 @@ Minecraft NeoForge 1.21.1 向けの、Windows の IME を使った日本語入�
 - Minecraft 標準の入力欄(チャット、金床の名前入力、検索欄など)
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
 - REI(Roughly Enough Items)の検索欄
+- Notes のノート編集画面(タイトル欄・本文欄)
 - Caxton を導入した環境の入力欄
 
 ## 動作環境
