@@ -14,6 +14,7 @@ Minecraft Forge 1.20.1 向けの、Windows の IME を使った日本語入力 m
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
 - Patchouli のブックの検索欄
 - REI(Roughly Enough Items)の検索欄
+- Notes のノート編集画面(タイトル欄・本文欄)
 - Caxton を導入した環境の入力欄
 
 ## 動作環境
@@ -43,7 +44,7 @@ Configured などの設定画面 mod からも変更できます(変更はすぐ
 1. JDK 17 を用意する
 2. Forge 1.20.1 の MDK から `gradlew`、`gradlew.bat`、`gradle/` をこのフォルダへコピーする
 3. `gradlew build`(PowerShell では `.\gradlew.bat build`)
-4. `build/libs/nihongo_nyuryoku-<version>.jar` が生成されます
+4. `build/libs/nihongo_nyuryoku-forge-1.20.1-<version>.jar` が生成されます
 
 ## ライセンス
 MIT License(`LICENSE` を参照)
