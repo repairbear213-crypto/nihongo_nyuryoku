@@ -3,6 +3,7 @@ package jp.nihongonyuryoku.client.compat;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import org.slf4j.Logger;
 
 import java.lang.reflect.Field;
@@ -31,6 +32,7 @@ public final class CaxtonCompat {
     private static Object directionAuto;
     private static Object directionForceLtr;
     private static int failures;
+    private static float bookXScale = Float.NaN; // 本のキャレット位置の倍率(NaN = まだ調べていない)
 
     private CaxtonCompat() {}
 
@@ -62,6 +64,34 @@ public final class CaxtonCompat {
             }
             return Float.NaN;
         }
+    }
+
+    /**
+     * Caxton は本のページのキャレット位置(BookEditScreen の Pos2i の x)を、小数を持てるように 16 倍した整数で持っている。
+     * その倍率を返す(本来の位置 = x / 倍率)。Caxton が無ければ 1。
+     */
+    public static float bookXScale(Font font) {
+        float cached = bookXScale;
+        if (cached == cached) return cached; // NaN ではない = 調べ済み
+        float scale = 1.0F;
+        try {
+            Field f = BookEditScreen.class.getDeclaredField("XSCALE"); // Caxton が BookEditScreen に追加する定数
+            f.setAccessible(true);
+            scale = f.getFloat(null);
+        } catch (NoSuchFieldException e) {
+            try {
+                // 定数が見つからなくても Caxton が入っていれば、本の処理は同じ(16 倍)
+                font.getClass().getMethod("getCaxtonTextRenderer");
+                scale = 16.0F;
+            } catch (NoSuchMethodException ignored) {
+                // Caxton が無い通常の環境
+            }
+        } catch (Throwable t) {
+            LOGGER.warn("[nihongo_nyuryoku] Could not read Caxton's book cursor scale.", t);
+        }
+        if (!(scale > 0.0F)) scale = 1.0F;
+        bookXScale = scale;
+        return scale;
     }
 
     private static void init(Font font) {

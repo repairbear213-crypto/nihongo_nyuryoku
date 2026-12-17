@@ -11,6 +11,7 @@ Minecraft NeoForge 1.21.1 向けの、Windows の IME を使った日本語入�
 
 ## 対応する入力欄
 - Minecraft 標準の入力欄(チャット、金床の名前入力、検索欄など)
+- Minecraft 標準の看板・本と羽根ペンの編集画面
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
 - REI(Roughly Enough Items)の検索欄
 - Notes のノート編集画面(タイトル欄・本文欄)
@@ -44,7 +45,7 @@ Configured などの設定画面 mod からも変更できます(変更はすぐ
 1. JDK 21 を用意する
 2. NeoForge 1.21.1 の MDK から `gradlew`、`gradlew.bat`、`gradle/` をこのフォルダへコピーする(`build.gradle` の `net.neoforged.moddev` のバージョンと `gradle.properties` の `neo_version` も、MDK の値に合わせてよい)
 3. `gradlew build`(PowerShell では `.\gradlew.bat build`)
-4. `build/libs/nihongo_nyuryoku-neoforge-1.21.1-<version>.jar` が生成されます
+4. `build/libs/nihongo_nyuryoku-<version>-1.21.1-neoforge.jar` が生成されます
 
 ## ライセンス
 MIT License(`LICENSE` を参照)

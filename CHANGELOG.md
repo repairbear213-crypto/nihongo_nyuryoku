@@ -3,6 +3,10 @@
 Nihongo Nyuryoku(`nihongo_nyuryoku`)の変更履歴です。
 バージョン番号は、小さな修正や他の mod との互換性の追加で 0.0.1、mod 自体の機能の追加で 0.1 ずつ上がります。
 
+## 0.7.0
+- Minecraft 標準の看板・本と羽根ペンの編集画面での日本語入力に対応
+- jar のファイル名を `nihongo_nyuryoku-<version>-1.21.1-neoforge.jar` の形式に変更
+
 ## 0.6.1
 - Notes との互換性を追加
 
