@@ -8,6 +8,9 @@
   "client": [
     "MinecraftMixin",
     "EditBoxMixin",
+    "AbstractSignEditScreenMixin",
+    "BookEditScreenMixin",
+    "BookEditScreenPos2iAccessor",
     "compat.FtbTextBoxMixin",
     "compat.FtbMultilineTextBoxMixin",
     "compat.PatchouliEntryListMixin",
