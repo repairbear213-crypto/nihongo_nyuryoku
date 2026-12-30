@@ -34,7 +34,7 @@ Configured などの設定画面 mod からも変更できます(変更はすぐ
 | 項目 | 既定値 | 説明 |
 | --- | --- | --- |
 | `hideSystemComposition` | false | true にすると OS 標準の変換ウィンドウを隠します。IME によっては候補ウィンドウごと消える場合があります |
-| `drawInlinePreedit` | true | 変換中の文字をゲーム内に表示します。OS の変換ウィンドウと重なって見づらい場合は false にしてください |
+| `drawInlinePreedit` | true | 変換中の文字をゲーム内に表示し、OS の変換ウィンドウは出しません。false で OS の変換ウィンドウに戻します |
 | `drawInlineCandidates` | true | 候補リストをゲーム内に表示し、OS の候補ウィンドウは隠します。false で OS の候補ウィンドウに戻します |
 | `candidateStyle` | POSITION | 候補ウィンドウの位置の伝え方(`POSITION` / `EXCLUDE`) |
 | `showModeIndicator` | true | 入力モードを切り替えたときに、モード(あ / A など)を入力位置の近くに表示します |

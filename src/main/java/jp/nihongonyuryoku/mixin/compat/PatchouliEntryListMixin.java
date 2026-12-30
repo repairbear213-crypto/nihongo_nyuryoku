@@ -5,10 +5,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -24,6 +27,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PatchouliEntryListMixin {
     @Shadow private EditBox searchField;
 
+    // Patchouli は検索欄の文字を EditBox の位置から (+7, +1) ずらして描く
+    @Unique private static final int nihongo_nyuryoku$TEXT_X = 7;
+    @Unique private static final int nihongo_nyuryoku$TEXT_Y = 1;
+
     @Inject(method = "drawForegroundElements", at = @At("TAIL"), remap = false)
     private void nihongo_nyuryoku$trackCaret(GuiGraphics g, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         EditBox box = this.searchField;
@@ -32,8 +39,20 @@ public abstract class PatchouliEntryListMixin {
         Font font = Minecraft.getInstance().font;
         String value = box.getValue();
         int cursor = Mth.clamp(box.getCursorPosition(), 0, value.length());
-        int caretX = box.getX() + font.width(value.substring(0, cursor));
+        Component before = Component.literal(value.substring(0, cursor)).withStyle(nihongo_nyuryoku$bookStyle());
+        int caretX = box.getX() + nihongo_nyuryoku$TEXT_X + font.width(before);
 
-        ImeState.setCaret(box, g, caretX, box.getY(), font.lineHeight);
+        ImeState.setCaret(box, g, caretX, box.getY() + nihongo_nyuryoku$TEXT_Y, font.lineHeight);
+    }
+
+    /** 本に設定されたフォント。取得できない版では標準のフォントで幅を測る。 */
+    @Unique
+    private Style nihongo_nyuryoku$bookStyle() {
+        try {
+            Object book = getClass().getField("book").get(this);
+            return (Style) book.getClass().getMethod("getFontStyle").invoke(book);
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            return Style.EMPTY;
+        }
     }
 }
