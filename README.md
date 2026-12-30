@@ -13,6 +13,7 @@ Minecraft NeoForge 1.21.1 向けの、Windows の IME を使った日本語入�
 - Minecraft 標準の入力欄(チャット、金床の名前入力、検索欄など)
 - Minecraft 標準の看板・本と羽根ペンの編集画面
 - FTB Library を使う入力欄(FTB Quests のアイテム検索、クエスト説明文の編集など)
+- Patchouli のブックの検索欄
 - REI(Roughly Enough Items)の検索欄
 - Notes のノート編集画面(タイトル欄・本文欄)
 - Caxton を導入した環境の入力欄
@@ -25,7 +26,6 @@ Minecraft NeoForge 1.21.1 向けの、Windows の IME を使った日本語入�
 ## 注意
 - CaramelChat など、同じく IME を扱う mod とは競合する可能性があります。同時に導入しないでください
 - Modern UI 自身の画面の入力欄には対応していません
-- Patchouli の検索欄には対応していません(NeoForge 1.21.1 版で動作を確認できていないため)
 
 ## 設定
 初回起動後に `config/nihongo_nyuryoku-client.toml` が生成されます。
@@ -34,7 +34,7 @@ Configured などの設定画面 mod からも変更できます(変更はすぐ
 | 項目 | 既定値 | 説明 |
 | --- | --- | --- |
 | `hideSystemComposition` | false | true にすると OS 標準の変換ウィンドウを隠します。IME によっては候補ウィンドウごと消える場合があります |
-| `drawInlinePreedit` | true | 変換中の文字をゲーム内に表示します。OS の変換ウィンドウと重なって見づらい場合は false にしてください |
+| `drawInlinePreedit` | true | 変換中の文字をゲーム内に表示し、OS の変換ウィンドウは出しません。false で OS の変換ウィンドウに戻します |
 | `drawInlineCandidates` | true | 候補リストをゲーム内に表示し、OS の候補ウィンドウは隠します。false で OS の候補ウィンドウに戻します |
 | `candidateStyle` | POSITION | 候補ウィンドウの位置の伝え方(`POSITION` / `EXCLUDE`) |
 | `showModeIndicator` | true | 入力モードを切り替えたときに、モード(あ / A など)を入力位置の近くに表示します |

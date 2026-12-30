@@ -32,6 +32,7 @@ public final class ImeBridge {
     private static final int GCS_COMPATTR = 0x0010;
     private static final int GCS_CURSORPOS = 0x0080;
     private static final int GCS_RESULTSTR = 0x0800;
+    private static final long GCS_RESULT_ALL = 0x1E00L; // 確定文字に関するフラグ(GCS_RESULT*)
 
     private static final int CFS_CANDIDATEPOS = 0x0040;
     private static final int CFS_EXCLUDE = 0x0080;
@@ -57,6 +58,8 @@ public final class ImeBridge {
     private static long oldProc;
     private static long defaultHimc;
     private static Win32.WndProc proc; // GC されると落ちるので static で保持
+
+    private static final CandidateGate candidateGate = new CandidateGate();
 
     private static int logBudget = 500; // デバッグログの上限行数
 
@@ -116,13 +119,37 @@ public final class ImeBridge {
             if (n != null && !noisy) debug("{} wParam=0x{} lParam=0x{}", n, Long.toHexString(wParam), Long.toHexString(lParam));
 
             switch (msg) {
-                case WM_IME_STARTCOMPOSITION, WM_IME_ENDCOMPOSITION -> ImeState.clearPreedit();
-                case WM_IME_COMPOSITION -> readComposition((int) lParam);
+                case WM_IME_STARTCOMPOSITION -> {
+                    ImeState.clearPreedit();
+                    // ゲーム内に表示する間は標準処理に渡さない(OS の変換ウィンドウを作らせない)
+                    if (ClientConfig.drawInlinePreedit()) return 0L;
+                }
+                case WM_IME_ENDCOMPOSITION -> ImeState.clearPreedit();
+                case WM_IME_COMPOSITION -> {
+                    readComposition((int) lParam);
+                    if (ClientConfig.drawInlinePreedit()) {
+                        if ((lParam & GCS_RESULTSTR) == 0) return 0L;
+                        lParam &= GCS_RESULT_ALL; // 確定文字だけを標準処理に渡す(ここから文字入力になる)
+                    }
+                }
                 case WM_IME_NOTIFY -> {
                     int code = (int) wParam;
-                    if (code == IMN_OPENCANDIDATE || code == IMN_CHANGECANDIDATE) readCandidates();
-                    else if (code == IMN_CLOSECANDIDATE) ImeState.clearCandidates();
-                    else if (code == IMN_SETOPENSTATUS) onModeChanged(true);        // 半角/全角キーなどによる ON/OFF
+                    if (code == IMN_OPENCANDIDATE) {
+                        // true を返した通知は標準処理に渡さない(標準の候補ウィンドウを開かせない)
+                        if (candidateGate.open(ClientConfig.drawInlineCandidates(), readCandidates())) return 0L;
+                    } else if (code == IMN_CHANGECANDIDATE) {
+                        switch (candidateGate.change(ClientConfig.drawInlineCandidates(), readCandidates())) {
+                            case CONSUME -> { return 0L; }
+                            case OPEN_NATIVE_THEN_PASS -> {
+                                debug("candidate list unreadable; using the system candidate window");
+                                Win32.User32.I.CallWindowProcW(oldProc, h, msg, IMN_OPENCANDIDATE, lParam);
+                            }
+                            case PASS -> {}
+                        }
+                    } else if (code == IMN_CLOSECANDIDATE) {
+                        ImeState.clearCandidates();
+                        if (candidateGate.close()) return 0L;
+                    } else if (code == IMN_SETOPENSTATUS) onModeChanged(true);        // 半角/全角キーなどによる ON/OFF
                     else if (code == IMN_SETCONVERSIONMODE) onModeChanged(false);   // ひらがな/カタカナ/全角/半角の切り替え
                 }
                 case WM_IME_SETCONTEXT -> {
@@ -184,14 +211,14 @@ public final class ImeBridge {
     }
 
     /** IME の候補リスト(CANDIDATELIST)を読み、現在ページの候補だけを ImeState に入れる。 */
-    private static void readCandidates() {
+    private static boolean readCandidates() {
         long himc = Win32.Imm32.I.ImmGetContext(hwnd);
-        if (himc == 0L) return;
+        if (himc == 0L) return false;
         try {
             int size = Win32.Imm32.I.ImmGetCandidateListW(himc, 0, null, 0);
             if (size <= 24) {
                 debug("ImmGetCandidateListW size={} (no candidate list available)", size);
-                return;
+                return false;
             }
             Memory m = new Memory(size);
             try {
@@ -214,6 +241,7 @@ public final class ImeBridge {
                 }
                 ImeState.setCandidates(items, selection - pageStart);
                 debug("candidates count={} selection={} pageStart={} pageSize={} items={}", count, selection, pageStart, pageSize, items);
+                return !items.isEmpty();
             } finally {
                 m.close();
             }
